@@ -9,6 +9,21 @@ cargo build
 cargo test
 ```
 
+
+## Commands
+
+```sh
+sigmaos-bottles create <name> <gaming|application|custom> <prefix-path>
+sigmaos-bottles list
+sigmaos-bottles get <name>
+sigmaos-bottles env <name>        # print effective WINE* environment
+sigmaos-bottles remove <name>
+sigmaos-bottles export            # JSON dump
+sigmaos-bottles path              # state file location
+```
+
+State persists at `$XDG_STATE_HOME/sigmaos/bottles.json`.
+
 ## See Also
 
 Related SigmaOS **general** repositories:

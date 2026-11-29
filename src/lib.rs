@@ -134,6 +134,18 @@ impl BottleManager {
         self.bottles.keys().map(String::as_str).collect()
     }
 
+    /// Remove a bottle by name.
+    pub fn remove_bottle(&mut self, name: &str) -> Result<BottleConfig, BottleError> {
+        self.bottles
+            .remove(name)
+            .ok_or_else(|| BottleError::BottleNotFound(name.to_string()))
+    }
+
+    /// Load a manager from a JSON document.
+    pub fn from_json(text: &str) -> Result<Self, BottleError> {
+        serde_json::from_str(text).map_err(|e| BottleError::JsonError(e.to_string()))
+    }
+
     pub fn to_json(&self) -> Result<String, BottleError> {
         serde_json::to_string_pretty(self).map_err(|e| BottleError::JsonError(e.to_string()))
     }
