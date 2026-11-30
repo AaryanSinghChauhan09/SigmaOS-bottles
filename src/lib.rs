@@ -192,4 +192,86 @@ mod tests {
         // Assert
         assert_eq!(res, Err(BottleError::EmptyName));
     }
+
+    #[test]
+    fn test_invalid_prefix_path_rejected() {
+        // Arrange / Act
+        let res = BottleConfig::new("Test", BottleEnvironment::Custom, "  ");
+
+        // Assert
+        assert_eq!(res, Err(BottleError::InvalidPrefixPath("  ".to_string())));
+    }
+
+    #[test]
+    fn test_bottle_not_found() {
+        // Arrange
+        let mgr = BottleManager::new();
+
+        // Act
+        let res = mgr.get_bottle("nonexistent");
+
+        // Assert
+        assert_eq!(res, Err(BottleError::BottleNotFound("nonexistent".to_string())));
+    }
+
+    #[test]
+    fn test_remove_bottle() {
+        // Arrange
+        let mut mgr = BottleManager::new();
+        mgr.create_bottle(BottleConfig::new("Test", BottleEnvironment::Custom, "/var/bottles/test").unwrap()).unwrap();
+
+        // Act
+        let removed = mgr.remove_bottle("Test").unwrap();
+
+        // Assert
+        assert_eq!(removed.name, "Test");
+        assert!(mgr.get_bottle("Test").is_err());
+    }
+
+    #[test]
+    fn test_list_names() {
+        // Arrange
+        let mut mgr = BottleManager::new();
+        mgr.create_bottle(BottleConfig::new("Bottle1", BottleEnvironment::Gaming, "/var/bottles/1").unwrap()).unwrap();
+        mgr.create_bottle(BottleConfig::new("Bottle2", BottleEnvironment::Application, "/var/bottles/2").unwrap()).unwrap();
+
+        // Act
+        let names = mgr.list_names();
+
+        // Assert
+        assert_eq!(names.len(), 2);
+        assert!(names.contains(&"Bottle1"));
+        assert!(names.contains(&"Bottle2"));
+    }
+
+    #[test]
+    fn test_json_serialization() {
+        // Arrange
+        let mut mgr = BottleManager::new();
+        mgr.create_bottle(BottleConfig::new("Test", BottleEnvironment::Gaming, "/var/bottles/test").unwrap()).unwrap();
+
+        // Act
+        let json = mgr.to_json().unwrap();
+        let mgr2 = BottleManager::from_json(&json).unwrap();
+
+        // Assert
+        assert_eq!(mgr2.list_names().len(), 1);
+        assert!(mgr2.get_bottle("Test").is_ok());
+    }
+
+    #[test]
+    fn test_bottle_environments() {
+        // Arrange / Act
+        let gaming = BottleConfig::new("Gaming", BottleEnvironment::Gaming, "/var/bottles/g").unwrap();
+        let app = BottleConfig::new("App", BottleEnvironment::Application, "/var/bottles/a").unwrap();
+        let custom = BottleConfig::new("Custom", BottleEnvironment::Custom, "/var/bottles/c").unwrap();
+
+        // Assert
+        assert!(gaming.dxvk_enabled);
+        assert!(gaming.esync_enabled);
+        assert!(!app.dxvk_enabled);
+        assert!(app.esync_enabled);
+        assert!(!custom.dxvk_enabled);
+        assert!(!custom.esync_enabled);
+    }
 }
