@@ -158,13 +158,17 @@ mod tests {
     #[test]
     fn test_gaming_bottle_effective_env_aaa() {
         // Arrange
-        let bottle = BottleConfig::new("Steam", BottleEnvironment::Gaming, "/var/bottles/steam").unwrap();
+        let bottle =
+            BottleConfig::new("Steam", BottleEnvironment::Gaming, "/var/bottles/steam").unwrap();
 
         // Act
         let env = bottle.effective_env();
 
         // Assert
-        assert_eq!(env.get("WINEPREFIX").map(String::as_str), Some("/var/bottles/steam"));
+        assert_eq!(
+            env.get("WINEPREFIX").map(String::as_str),
+            Some("/var/bottles/steam")
+        );
         assert_eq!(env.get("WINEARCH").map(String::as_str), Some("win64"));
         assert_eq!(env.get("WINEESYNC").map(String::as_str), Some("1"));
         assert!(bottle.dxvk_enabled);
@@ -174,11 +178,20 @@ mod tests {
     fn test_duplicate_bottle_rejected_aaa() {
         // Arrange
         let mut mgr = BottleManager::new();
-        mgr.create_bottle(BottleConfig::new("Office", BottleEnvironment::Application, "/var/bottles/office").unwrap())
-            .unwrap();
+        mgr.create_bottle(
+            BottleConfig::new(
+                "Office",
+                BottleEnvironment::Application,
+                "/var/bottles/office",
+            )
+            .unwrap(),
+        )
+        .unwrap();
 
         // Act
-        let res = mgr.create_bottle(BottleConfig::new("Office", BottleEnvironment::Custom, "/var/bottles/office2").unwrap());
+        let res = mgr.create_bottle(
+            BottleConfig::new("Office", BottleEnvironment::Custom, "/var/bottles/office2").unwrap(),
+        );
 
         // Assert
         assert_eq!(res, Err(BottleError::DuplicateBottle("Office".to_string())));
@@ -211,14 +224,20 @@ mod tests {
         let res = mgr.get_bottle("nonexistent");
 
         // Assert
-        assert_eq!(res, Err(BottleError::BottleNotFound("nonexistent".to_string())));
+        assert_eq!(
+            res,
+            Err(BottleError::BottleNotFound("nonexistent".to_string()))
+        );
     }
 
     #[test]
     fn test_remove_bottle() {
         // Arrange
         let mut mgr = BottleManager::new();
-        mgr.create_bottle(BottleConfig::new("Test", BottleEnvironment::Custom, "/var/bottles/test").unwrap()).unwrap();
+        mgr.create_bottle(
+            BottleConfig::new("Test", BottleEnvironment::Custom, "/var/bottles/test").unwrap(),
+        )
+        .unwrap();
 
         // Act
         let removed = mgr.remove_bottle("Test").unwrap();
@@ -232,8 +251,14 @@ mod tests {
     fn test_list_names() {
         // Arrange
         let mut mgr = BottleManager::new();
-        mgr.create_bottle(BottleConfig::new("Bottle1", BottleEnvironment::Gaming, "/var/bottles/1").unwrap()).unwrap();
-        mgr.create_bottle(BottleConfig::new("Bottle2", BottleEnvironment::Application, "/var/bottles/2").unwrap()).unwrap();
+        mgr.create_bottle(
+            BottleConfig::new("Bottle1", BottleEnvironment::Gaming, "/var/bottles/1").unwrap(),
+        )
+        .unwrap();
+        mgr.create_bottle(
+            BottleConfig::new("Bottle2", BottleEnvironment::Application, "/var/bottles/2").unwrap(),
+        )
+        .unwrap();
 
         // Act
         let names = mgr.list_names();
@@ -248,7 +273,10 @@ mod tests {
     fn test_json_serialization() {
         // Arrange
         let mut mgr = BottleManager::new();
-        mgr.create_bottle(BottleConfig::new("Test", BottleEnvironment::Gaming, "/var/bottles/test").unwrap()).unwrap();
+        mgr.create_bottle(
+            BottleConfig::new("Test", BottleEnvironment::Gaming, "/var/bottles/test").unwrap(),
+        )
+        .unwrap();
 
         // Act
         let json = mgr.to_json().unwrap();
@@ -262,9 +290,12 @@ mod tests {
     #[test]
     fn test_bottle_environments() {
         // Arrange / Act
-        let gaming = BottleConfig::new("Gaming", BottleEnvironment::Gaming, "/var/bottles/g").unwrap();
-        let app = BottleConfig::new("App", BottleEnvironment::Application, "/var/bottles/a").unwrap();
-        let custom = BottleConfig::new("Custom", BottleEnvironment::Custom, "/var/bottles/c").unwrap();
+        let gaming =
+            BottleConfig::new("Gaming", BottleEnvironment::Gaming, "/var/bottles/g").unwrap();
+        let app =
+            BottleConfig::new("App", BottleEnvironment::Application, "/var/bottles/a").unwrap();
+        let custom =
+            BottleConfig::new("Custom", BottleEnvironment::Custom, "/var/bottles/c").unwrap();
 
         // Assert
         assert!(gaming.dxvk_enabled);

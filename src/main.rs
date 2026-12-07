@@ -61,7 +61,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -93,9 +95,14 @@ fn main() {
     let cli = Cli::parse();
     let result: Result<(), String> = (|| {
         match cli.command {
-            Commands::Create { name, environment, prefix } => {
+            Commands::Create {
+                name,
+                environment,
+                prefix,
+            } => {
                 let mut m = load();
-                let b = BottleConfig::new(&name, environment.into(), &prefix).map_err(|e| e.to_string())?;
+                let b = BottleConfig::new(&name, environment.into(), &prefix)
+                    .map_err(|e| e.to_string())?;
                 m.create_bottle(b).map_err(|e| e.to_string())?;
                 save(&m)?;
                 println!("bottle '{}' created", name);
