@@ -1,6 +1,6 @@
 ---
 name: sigmaos-bottles-maintenance
-description: Maintain SigmaOS-bottles (system): Bottles
+description: "Maintain SigmaOS-bottles (system): Bottles"
 ---
 
 # SigmaOS-bottles Maintenance & Parity Skill
