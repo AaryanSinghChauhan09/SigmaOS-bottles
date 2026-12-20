@@ -1,5 +1,7 @@
 # SigmaOS-bottles
 
+SigmaOS Wine bottle manager CLI.
+
 Bottles.
 
 SigmaOS Bottles component (deployment).
