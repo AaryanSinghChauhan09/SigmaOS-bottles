@@ -7,7 +7,7 @@ description = "Wine bottle (prefix) manager CLI — run Windows apps on SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-bottles"]
 depends_on = []
 
 [maturity]
