@@ -3,7 +3,7 @@ name = "SigmaOS-bottles"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS-bottles — Deployment component for SigmaOS."
+description = "Wine bottle (prefix) manager CLI — run Windows apps on SigmaOS"
 upstream = []
 
 [contract]
