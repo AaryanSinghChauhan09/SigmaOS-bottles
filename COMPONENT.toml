@@ -3,7 +3,7 @@ name = "SigmaOS-bottles"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Bottles"
+description = "SigmaOS-bottles — Deployment component for SigmaOS."
 upstream = []
 
 [contract]
