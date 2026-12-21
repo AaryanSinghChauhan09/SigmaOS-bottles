@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-bottles
 - **Description:** Bottles
-- **Implementation:** Rust crate — 2 source file(s), ~466 LOC
+- **Implementation:** Rust — 3 source file(s), ~475 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
 - **Last commit:** docs: fix broken See-Also links to nonexistent repos (2026-12-21)
