@@ -4,7 +4,7 @@ Bottles
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-bottles`
 - **Maturity:** Implemented
 - **Language:** rust
 
