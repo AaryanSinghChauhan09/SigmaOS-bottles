@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Bottles
+- **Description:** Wine bottle (prefix) manager CLI — run Windows apps on SigmaOS
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-bottles` · Version `0.1.0` · Kind `deployment` · Category `Deployment`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
