@@ -5,6 +5,7 @@ edition = "2021"
 authors = ["SigmaOS Project"]
 description = "Wine bottle (prefix) manager CLI — run Windows apps on SigmaOS"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-bottles"
 readme = "README.md"
 
 [dependencies]
