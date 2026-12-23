@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Wine bottle (prefix) manager CLI — run Windows apps on SigmaOS"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
